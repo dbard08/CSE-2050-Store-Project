@@ -15,9 +15,9 @@ from algorithms import (
     quick_select,
 )
 
-''' im going to start putting a lot of comments down 
-for each line of code in a way of review for the upcoming exam, 
-im sorry in advance T_T, I will try to make it clean - Noah
+''' i have started to put a lot of comments down 
+for each line of code in a way of review for the upcoming final exam, 
+im sorry in advance T_T, I will try to make it clean when uploading it here - Noah
 '''
 
 class Store:
