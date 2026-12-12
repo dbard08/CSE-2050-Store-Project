@@ -52,11 +52,11 @@ class BSTNode:
         left_w = self.left.weight if self.left is not None else 0
         right_w = self.right.weight if self.right is not None else 0
 
-        # Rotate when one side is at least 4x heavier. A single leaf opposite an
-        # empty side (1 vs 0) is not an imbalance: rotating it just flips sides.
-        if left_w > 1 and left_w >= 4 * right_w:
+        # Rotate when one side is at least 4x heavier. Against an empty side,
+        # short chains (1 or 2 nodes) are left alone; 3+ nodes triggers rotation.
+        if left_w >= 3 and left_w >= 4 * right_w:
             return self.rotate_right(None)
-        if right_w > 1 and right_w >= 4 * left_w:
+        if right_w >= 3 and right_w >= 4 * left_w:
             return self.rotate_left(None)
 
         return self
