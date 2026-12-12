@@ -2,24 +2,21 @@ class BSTNode:
     """Binary Search Tree node keyed by price, storing products at that price."""
 
     def __init__(self, key, value):
-        """Initialize a BST node with a price key and product list."""
+        """Initialize a BST node with a price key and list of products."""
         self.key = key
-        if isinstance(value, list):
-            self.value = list(value)
-        else:
-            self.value = [value]
+        self.value = list(value) if isinstance(value, list) else [value]
         self.left = None
         self.right = None
         self.weight = 1
 
     def _recompute_weight(self):
-        """Update this node's subtree weight based on its children."""
+        """Recompute subtree weight from left and right child weights."""
         left_w = self.left.weight if self.left is not None else 0
         right_w = self.right.weight if self.right is not None else 0
         self.weight = 1 + left_w + right_w
 
     def get(self, key):
-        """Return the node matching key, or raise KeyError if not found."""
+        """Return the BSTNode for key, or raise KeyError if not present."""
         if key == self.key:
             return self
         if key < self.key:
@@ -31,7 +28,7 @@ class BSTNode:
         return self.right.get(key)
 
     def put(self, key, value):
-        """Insert value under key, update weights, and rotate if 4x unbalanced."""
+        """Insert value at key, update weights, and rotate if 4x unbalanced."""
         items = list(value) if isinstance(value, list) else [value]
 
         if key == self.key:
@@ -55,9 +52,9 @@ class BSTNode:
         left_w = self.left.weight if self.left is not None else 0
         right_w = self.right.weight if self.right is not None else 0
 
-        if left_w >= 4 * right_w:
+        if left_w >= 4 and left_w >= 4 * right_w:
             return self.rotate_right(None)
-        if right_w >= 4 * left_w:
+        if right_w >= 4 and right_w >= 4 * left_w:
             return self.rotate_left(None)
 
         return self
@@ -81,14 +78,14 @@ class BSTNode:
         return left_ceil if left_ceil is not None else self
 
     def _min_node(self):
-        """Return the leftmost (minimum-key) node in this subtree."""
+        """Return the leftmost node in this subtree."""
         curr = self
-        while curr.left is not None:
+        while curr is not None and curr.left is not None:
             curr = curr.left
         return curr
 
     def remove(self, key):
-        """Remove key while preserving BST order and weights (no rotations)."""
+        """Remove key while keeping BST order and weights (no rotations)."""
         if key < self.key:
             if self.left is not None:
                 self.left = self.left.remove(key)
@@ -109,7 +106,7 @@ class BSTNode:
         return self
 
     def rotate_left(self, parent):
-        """Rotate left around self, reconnect to parent if given, return new root."""
+        """Rotate left around self, attach to parent if given, return new root."""
         new_root = self.right
         if new_root is None:
             return self
@@ -130,7 +127,7 @@ class BSTNode:
         return new_root
 
     def rotate_right(self, parent):
-        """Rotate right around self, reconnect to parent if given, return new root."""
+        """Rotate right around self, attach to parent if given, return new root."""
         new_root = self.left
         if new_root is None:
             return self
