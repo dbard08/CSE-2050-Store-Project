@@ -52,9 +52,11 @@ class BSTNode:
         left_w = self.left.weight if self.left is not None else 0
         right_w = self.right.weight if self.right is not None else 0
 
-        if self.left is not None and left_w >= 4 * max(1, right_w):
+        # Rotate when one side is at least 4x heavier. A single leaf opposite an
+        # empty side (1 vs 0) is not an imbalance: rotating it just flips sides.
+        if left_w > 1 and left_w >= 4 * right_w:
             return self.rotate_right(None)
-        if self.right is not None and right_w >= 4 * max(1, left_w):
+        if right_w > 1 and right_w >= 4 * left_w:
             return self.rotate_left(None)
 
         return self
@@ -98,11 +100,11 @@ class BSTNode:
             if self.right is None:
                 return self.left
 
+            # Two children: copy in the in-order successor, then delete it.
             successor = self.right._min_node()
-            if successor is not None:
-                self.key = successor.key
-                self.value = list(successor.value)
-                self.right = self.right.remove(successor.key)
+            self.key = successor.key
+            self.value = list(successor.value)
+            self.right = self.right.remove(successor.key)
 
         self._recompute_weight()
         return self
