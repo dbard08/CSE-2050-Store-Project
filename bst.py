@@ -28,7 +28,7 @@ class BSTNode:
         return self.right.get(key)
 
     def put(self, key, value):
-        """Insert value at key, update weights, and rotate if unbalanced."""
+        """Insert value at key, update weights, and rotate if 4x unbalanced."""
         items = list(value) if isinstance(value, list) else [value]
 
         if key == self.key:
@@ -52,9 +52,9 @@ class BSTNode:
         left_w = self.left.weight if self.left is not None else 0
         right_w = self.right.weight if self.right is not None else 0
 
-        if self.left is not None and left_w > 4 * right_w:
+        if self.left is not None and left_w >= 4 * right_w:
             return self.rotate_right(None)
-        if self.right is not None and right_w > 4 * left_w:
+        if self.right is not None and right_w >= 4 * left_w:
             return self.rotate_left(None)
 
         return self
@@ -89,20 +89,24 @@ class BSTNode:
         if key < self.key:
             if self.left is not None:
                 self.left = self.left.remove(key)
-        elif key > self.key:
+            self._recompute_weight()
+            return self
+        if key > self.key:
             if self.right is not None:
                 self.right = self.right.remove(key)
-        else:
-            if self.left is None:
-                return self.right
-            if self.right is None:
-                return self.left
-            successor = self.right._min_node()
-            if successor is not None:
-                self.key = successor.key
-                self.value = list(successor.value)
-                self.right = self.right.remove(successor.key)
+            self._recompute_weight()
+            return self
 
+        # Found node to remove
+        if self.left is None:
+            return self.right
+        if self.right is None:
+            return self.left
+
+        successor = self.right._min_node()
+        self.key = successor.key
+        self.value = list(successor.value)
+        self.right = self.right.remove(successor.key)
         self._recompute_weight()
         return self
 
