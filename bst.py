@@ -52,9 +52,9 @@ class BSTNode:
         left_w = self.left.weight if self.left is not None else 0
         right_w = self.right.weight if self.right is not None else 0
 
-        if self.left is not None and left_w >= 4 and left_w >= 4 * right_w:
+        if self.left is not None and left_w >= 4 * right_w:
             return self.rotate_right(None)
-        if self.right is not None and right_w >= 4 and right_w >= 4 * left_w:
+        if self.right is not None and right_w >= 4 * left_w:
             return self.rotate_left(None)
 
         return self
